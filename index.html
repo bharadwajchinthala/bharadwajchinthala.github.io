@@ -71,6 +71,7 @@
     .architecture-note{font-size:13px;margin:18px 0 0}
     .architecture-note a{text-decoration:underline;text-underline-offset:3px}
     @media(max-width:800px){.architecture-flow{flex-direction:column;align-items:stretch;gap:5px}.architecture-arrow{transform:rotate(90deg);font-size:20px;line-height:1.4}.architecture-node{min-height:unset;padding:15px}.architecture-results{grid-template-columns:1fr}.architecture-panel{padding:18px}}
+    .project-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}.project-metrics>div{border:1px solid var(--line);background:var(--card-b);border-radius:12px;padding:12px}.project-metrics strong{display:block;font-size:21px;letter-spacing:-.5px;line-height:1.3}.project-metrics span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.project-evidence{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.project-evidence a{border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;text-decoration:underline;text-underline-offset:3px}@media(max-width:450px){.project-metrics{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -101,21 +102,46 @@
     </div>
   </section>
   <section id="education"><div class="eyebrow">04 / Education</div><h2>Education</h2><article class="card education-card"><div class="education-icon" aria-hidden="true">🎓</div><div><h3>Master of Science in Computer Science</h3><div class="company">Concordia University Wisconsin</div><p>Graduate studies in computer science, with a focus on strengthening software engineering and data systems foundations.</p></div></article></section>
-  <section id="projects"><div class="eyebrow">05 / Projects</div><h2>Selected work</h2><div class="grid"><article class="card project-card"><div class="eyebrow">Featured project · Completed v1.0</div><h3>Retail Data Engineering Pipeline</h3><p>Built a reproducible batch pipeline transforming 1,000 synthetic retail orders from CSV through PySpark and Parquet into Snowflake, with dbt analytics models and data-quality tests.</p><p class="muted">Python · PySpark · Snowflake · dbt · SQL · pytest · GitHub Actions</p><p class="muted">5/5 local pipeline stages passed · 6 dbt tests passed · Independent Python/PySpark CI passed</p><a class="btn primary" href="https://github.com/bharadwajchinthala/enterprise-data-engineering-pipeline" target="_blank" rel="noopener noreferrer" aria-label="View Retail Data Engineering Pipeline on GitHub">View project on GitHub ↗</a></article><article class="card"><div class="eyebrow">In progress</div><h3>More projects in development</h3><p>I’m actively building additional data engineering and AI projects. New work will be published here when it is ready to share.</p><a class="btn" href="https://github.com/bharadwajchinthala" target="_blank" rel="noopener noreferrer">Follow my GitHub ↗</a></article></div>
+  <section id="projects"><div class="eyebrow">05 / Projects</div><h2>Selected work</h2>
+    <div class="grid">
+      <article class="card project-card">
+        <div class="eyebrow">Featured project · Verified December 2, 2026</div>
+        <h3>Retail Data Engineering Pipeline</h3>
+        <p>Built and benchmarked a local end-to-end retail analytics batch pipeline: synthetic retail orders and customers, PySpark transformations, Snowflake bulk loading, incremental dbt sales models, and SCD Type 2 customer history. Also verified a five-task local Airflow DAG.</p>
+        <p class="muted">Python · Faker · PySpark · Parquet · Snowflake · dbt · Apache Airflow · pytest · GitHub Actions</p>
+        <div class="project-metrics" aria-label="Verified project results">
+          <div><strong>1,000,000</strong><span>Synthetic orders</span></div>
+          <div><strong>55.4s</strong><span>Measured full-refresh CLI run</span></div>
+          <div><strong>10/10</strong><span>dbt quality tests passed</span></div>
+          <div><strong>5/5</strong><span>Local Airflow tasks succeeded</span></div>
+        </div>
+        <a class="btn primary" href="https://github.com/bharadwajchinthala/retail-snowflake-dbt-pipeline" target="_blank" rel="noopener noreferrer">View updated project on GitHub ↗</a>
+      </article>
+      <article class="card">
+        <div class="eyebrow">In progress</div><h3>More projects in development</h3>
+        <p>I’m actively building additional data engineering and AI projects. New work will be published here when it is ready to share.</p>
+        <a class="btn" href="https://github.com/bharadwajchinthala" target="_blank" rel="noopener noreferrer">Follow my GitHub ↗</a>
+      </article>
+    </div>
     <div class="architecture-panel" aria-labelledby="architecture-title">
-      <div class="architecture-header"><div><div class="eyebrow">How this project works</div><h3 id="architecture-title">Retail pipeline architecture</h3></div><span class="architecture-type">Local batch demonstration</span></div>
-      <p class="architecture-intro">A simplified view of the completed v1.0 data flow. Follow the arrows from synthetic source data to tested analytics.</p>
-      <div class="architecture-flow" role="img" aria-label="Python generates 1,000 synthetic retail orders as CSV files; PySpark cleans and transforms them to Parquet Silver files; a Python loader uploads the Silver data to Snowflake; dbt builds a staging view and daily sales table; data quality tests validate sources and models. GitHub Actions runs separate Python and PySpark CI tests, not live Snowflake or dbt runs.">
-        <div class="architecture-node"><span class="node-icon" aria-hidden="true">🐍</span><strong>Python</strong><small>Generate 1,000 synthetic orders</small><span class="node-tech">Raw CSV</span></div>
+      <div class="architecture-header"><div><div class="eyebrow">Updated project architecture</div><h3 id="architecture-title">Retail batch analytics pipeline</h3></div><span class="architecture-type">Local implementation · verified</span></div>
+      <p class="architecture-intro">The pipeline now processes up to a million synthetic orders in a demonstrated batch, using staged Snowflake ingestion, incremental analytics and customer change history.</p>
+      <div class="architecture-flow" role="img" aria-label="Python and Faker generate synthetic orders and customer profiles. PySpark validates and transforms data into Parquet. A Python bulk loader uploads staged files to Snowflake using PUT and COPY INTO. dbt creates staging views and incremental daily sales analytics with MERGE, plus an SCD Type 2 customer history snapshot.">
+        <div class="architecture-node"><span class="node-icon" aria-hidden="true">🐍</span><strong>Python + Faker</strong><small>Synthetic orders &amp; customers</small><span class="node-tech">CSV sources</span></div>
         <span class="architecture-arrow" aria-hidden="true">→</span>
-        <div class="architecture-node"><span class="node-icon" aria-hidden="true">⚡</span><strong>PySpark</strong><small>Clean, deduplicate &amp; transform</small><span class="node-tech">Silver Parquet</span></div>
+        <div class="architecture-node"><span class="node-icon" aria-hidden="true">⚡</span><strong>PySpark</strong><small>Validate, deduplicate, transform</small><span class="node-tech">Parquet output</span></div>
         <span class="architecture-arrow" aria-hidden="true">→</span>
-        <div class="architecture-node"><span class="node-icon" aria-hidden="true">❄</span><strong>Snowflake</strong><small>Load cleaned Silver data</small><span class="node-tech">RAW.SILVER_ORDERS</span></div>
+        <div class="architecture-node"><span class="node-icon" aria-hidden="true">⬆</span><strong>Snowflake</strong><small>Stage files using PUT &amp; COPY INTO</small><span class="node-tech">RAW tables</span></div>
         <span class="architecture-arrow" aria-hidden="true">→</span>
-        <div class="architecture-node"><span class="node-icon" aria-hidden="true">🔧</span><strong>dbt Core</strong><small>Staging view → daily sales mart</small><span class="node-tech">2 models · 6 tests</span></div>
+        <div class="architecture-node"><span class="node-icon" aria-hidden="true">🔧</span><strong>dbt</strong><small>Incremental MERGE &amp; SCD Type 2</small><span class="node-tech">Daily sales + history</span></div>
       </div>
-      <div class="architecture-results"><div><strong>Analytics output</strong><span>Daily completed-order count and gross revenue</span></div><div><strong>Data quality</strong><span>dbt source &amp; model tests</span></div><div><strong>Separate CI</strong><span>GitHub Actions checks Python/PySpark code — no live Snowflake connection</span></div></div>
-      <p class="architecture-note">This illustrates a local demonstration with synthetic data, not a production-deployed system. <a href="https://github.com/bharadwajchinthala/enterprise-data-engineering-pipeline#architecture" target="_blank" rel="noopener noreferrer">See full architecture &amp; source code ↗</a></p>
+      <div class="architecture-results">
+        <div><strong>Analytics and data quality</strong><span>14/14 dbt operations and 10/10 tests passed in the benchmark</span></div>
+        <div><strong>Airflow orchestration</strong><span>Manual local DAG run: 5/5 tasks succeeded in 54.25 seconds (1,000-order default)</span></div>
+        <div><strong>Continuous integration</strong><span>GitHub Actions tests Python/PySpark separately from credentialed Snowflake/dbt runs</span></div>
+      </div>
+      <div class="project-evidence"><a href="https://github.com/bharadwajchinthala/retail-snowflake-dbt-pipeline/blob/main/docs/airflow-dag-success.png" target="_blank" rel="noopener noreferrer">View verified Airflow DAG screenshot ↗</a><a href="https://github.com/bharadwajchinthala/retail-snowflake-dbt-pipeline/blob/main/docs/snowflake-scd2-history.png" target="_blank" rel="noopener noreferrer">View SCD2 history evidence ↗</a></div>
+      <p class="architecture-note">All results are from synthetic datasets and local testing, not a production deployment. The one-million-row run was a full refresh, not an incremental-performance benchmark.</p>
     </div>
   </section>
   <section id="contact"><div class="eyebrow">06 / Contact</div><h2>Let's connect</h2><p>Interested in discussing data engineering opportunities or technical projects?</p><div class="actions"><a class="btn primary" href="mailto:bharadwajreddy1805@gmail.com">Email me ↗</a><a class="btn" href="https://www.linkedin.com/in/bharadwajreddy-ai-dataengineer/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn" href="https://github.com/bharadwajchinthala" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><p class="muted">Email: <a href="mailto:bharadwajreddy1805@gmail.com">bharadwajreddy1805@gmail.com</a></p></section>
